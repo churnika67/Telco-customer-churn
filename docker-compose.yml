@@ -1,0 +1,28 @@
+services:
+  churn-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: churn-api
+    ports:
+      - "8000:8000"
+    environment:
+      - MODEL_PATH=/app/best_model.pkl
+    networks:
+      - churn-net
+
+  churn-ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+    container_name: churn-ui
+    ports:
+      - "8501:8501"
+    depends_on:
+      - churn-api
+    networks:
+      - churn-net
+
+networks:
+  churn-net:
+    driver: bridge
